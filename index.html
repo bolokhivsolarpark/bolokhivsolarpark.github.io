@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Болохівські сонячні парки — БСП-1 та БСП-2</title>
+<meta name="description" content="Фотоелектричні станції Болохівський Solar Park 1 (12 500 кВт) та Болохівський Solar Park 2 (15 500 кВт), Любарський район Житомирської області. Інформація та документи.">
+<style>
+  :root{
+    --navy:#0f2238; --navy-2:#173352; --sun:#f5a623; --sun-2:#ffcc4d;
+    --ink:#1c2430; --muted:#5d6b7a; --line:#e3e8ee; --bg:#f6f8fa; --white:#fff;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:10;background:rgba(15,34,56,.96);backdrop-filter:blur(6px)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;color:#fff}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.3px;text-decoration:none}
+  .logo svg{width:30px;height:30px}
+  .nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+  .nav ul a{text-decoration:none;opacity:.85;font-size:15px}
+  .nav ul a:hover{opacity:1;color:var(--sun-2)}
+  @media (max-width:720px){.nav ul{display:none}}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 60%,#24496f 100%);color:#fff;position:relative;overflow:hidden}
+  .hero .wrap{padding-top:80px;padding-bottom:90px;position:relative;z-index:1}
+  .hero h1{font-size:clamp(30px,5vw,50px);line-height:1.15;margin:0 0 16px;max-width:760px}
+  .hero h1 span{color:var(--sun-2)}
+  .hero p{font-size:18px;opacity:.88;max-width:620px;margin:0 0 30px}
+  .btn{display:inline-block;background:var(--sun);color:var(--navy);font-weight:700;text-decoration:none;padding:13px 24px;border-radius:8px}
+  .btn:hover{background:var(--sun-2)}
+  .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);margin-left:10px}
+  .hero-art{position:absolute;right:-60px;bottom:-40px;width:520px;opacity:.18}
+  @media (max-width:720px){.hero-art{display:none}}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-46px;position:relative;z-index:2}
+  .stat{background:#fff;border-radius:12px;padding:22px;box-shadow:0 8px 24px rgba(15,34,56,.08);text-align:center}
+  .stat b{display:block;font-size:30px;color:var(--navy)}
+  .stat span{color:var(--muted);font-size:14px}
+  @media (max-width:640px){.stats{grid-template-columns:1fr}}
+  .stat b{font-size:26px}
+
+  section{padding:70px 0}
+  h2{font-size:30px;margin:0 0 8px;color:var(--navy)}
+  .lead{color:var(--muted);margin:0 0 34px;max-width:680px}
+
+  /* Parks */
+  .parks{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media (max-width:800px){.parks{grid-template-columns:1fr}}
+  .park{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .park-top{background:linear-gradient(135deg,#1d3c5e,#2c5a86);color:#fff;padding:26px;position:relative}
+  .park-top .tag{display:inline-block;background:var(--sun);color:var(--navy);font-weight:700;font-size:13px;padding:3px 10px;border-radius:20px}
+  .park-top h3{margin:12px 0 4px;font-size:23px}
+  .park-top .power{font-size:38px;font-weight:800;color:var(--sun-2)}
+  .park-top .power small{font-size:18px;font-weight:600;color:#fff;opacity:.85}
+  .park dl{margin:0;padding:8px 26px 22px}
+  .park dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .park dl div:last-child{border-bottom:0}
+  .park dt{color:var(--muted)}
+  .park dd{margin:0;font-weight:600;text-align:right;max-width:62%}
+  .park dl div.full{display:block}.park dl div.full dd{text-align:left;max-width:none;margin-top:3px;font-weight:500}
+
+  /* About */
+  .about{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media (max-width:800px){.features{grid-template-columns:1fr}}
+  .feature{padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+  .feature .ic{font-size:26px}
+  .feature h4{margin:8px 0 6px;color:var(--navy)}
+  .feature p{margin:0;color:var(--muted);font-size:15px}
+
+  /* Documents */
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .tab{border:1px solid var(--line);background:#fff;padding:9px 16px;border-radius:30px;cursor:pointer;font-size:15px;font-family:inherit;color:var(--ink)}
+  .tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .tab .cnt{opacity:.6;margin-left:4px}
+  .search{width:100%;max-width:360px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;font-size:15px;margin-bottom:18px;font-family:inherit}
+  .doclist{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .doc{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);text-decoration:none}
+  .doc:last-child{border-bottom:0}
+  .doc:hover{background:#fbf7ee}
+  .doc .ext{flex:0 0 46px;height:46px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;background:#7a8796;text-transform:uppercase}
+  .ext.pdf{background:#d64541}.ext.doc,.ext.docx{background:#2b6cb0}.ext.xls,.ext.xlsx{background:#2f855a}
+  .ext.jpg,.ext.jpeg,.ext.png{background:#b7791f}.ext.zip,.ext.rar{background:#6b46c1}
+  .doc .meta{flex:1;min-width:0}
+  .doc .name{font-weight:600;color:var(--navy);overflow-wrap:anywhere}
+  .doc .sub{font-size:13px;color:var(--muted)}
+  .doc .go{color:var(--sun);font-weight:700;font-size:14px;white-space:nowrap}
+  .empty{padding:30px;text-align:center;color:var(--muted)}
+
+  /* Contacts */
+  .contacts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:800px){.contacts{grid-template-columns:1fr}}
+  .contact{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+  .contact small{color:var(--muted);display:block;margin-bottom:4px}
+  .contact b{color:var(--navy)}
+
+  footer{background:var(--navy);color:rgba(255,255,255,.7);padding:26px 0;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="7" fill="#f5a623"/><g stroke="#ffcc4d" stroke-width="2.2" stroke-linecap="round"><path d="M16 2v4M16 26v4M2 16h4M26 16h4M6 6l2.8 2.8M23.2 23.2 26 26M6 26l2.8-2.8M23.2 8.8 26 6"/></g></svg>
+      Болохівські сонячні парки
+    </a>
+    <ul>
+      <li><a href="#parks">Станції</a></li>
+      <li><a href="#about">Про проєкт</a></li>
+      <li><a href="#documents">Документи</a></li>
+      <li><a href="#contacts">Контакти</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <svg class="hero-art" viewBox="0 0 400 260" aria-hidden="true">
+    <circle cx="300" cy="60" r="40" fill="#ffcc4d"/>
+    <g fill="none" stroke="#fff" stroke-width="3">
+      <path d="M20 240 L90 150 L250 150 L200 240 Z"/><path d="M55 195 L225 195"/><path d="M143 150 L118 240"/><path d="M196 150 L160 240"/><path d="M90 150 L60 240"/>
+      <path d="M210 250 L270 175 L390 175 L355 250 Z"/><path d="M240 212 L372 212"/><path d="M310 175 L292 250"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <h1>Фотоелектричні станції <span>Болохівський Solar Park 1</span> та <span>Solar Park 2</span></h1>
+    <p>Дві наземні сонячні електростанції загальною потужністю 28&nbsp;000&nbsp;кВт (33&nbsp;355&nbsp;кВт·пік за панелями) у Любарському районі Житомирської області.</p>
+    <a href="#parks" class="btn">Про станції</a>
+    <a href="#documents" class="btn ghost">Документи</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>12 500 кВт</b><span>БСП-1 · 14 764 кВт·пік панелей</span></div>
+    <div class="stat"><b>15 500 кВт</b><span>БСП-2 · 18 591 кВт·пік панелей</span></div>
+    <div class="stat"><b>28 000 кВт</b><span>Разом · 33 355 кВт·пік панелей</span></div>
+  </div>
+</div>
+
+<section id="parks">
+  <div class="wrap">
+    <h2>Станції</h2>
+    <p class="lead">Короткі відомості про кожну з фотоелектричних станцій.</p>
+    <div class="parks">
+      <!-- ===== БСП-1 (змініть значення за потреби) ===== -->
+      <article class="park">
+        <div class="park-top">
+          <span class="tag">БСП-1</span>
+          <h3>Болохівський Solar Park 1</h3>
+          <div class="power">12 500 <small>кВт</small></div>
+        </div>
+        <dl>
+          <div><dt>Встановлена потужність (за інверторами)</dt><dd>12 500 кВт</dd></div>
+          <div><dt>Потужність за панелями</dt><dd>14 764,12 кВт·пік</dd></div>
+          <div class="full"><dt>Фактична адреса станції</dt><dd>Житомирська обл., Любарський р-н, територія Любарської селищної ради (за межами населених пунктів), комплекс будівель і споруд №12</dd></div>
+          <div class="full"><dt>Юридична адреса</dt><dd>ТОВ «Болохівський Солар Парк 1», 04112, м. Київ, вул. Дегтярівська, 48</dd></div>
+          <div><dt>Телефон</dt><dd><a href="tel:+380672451126">+38 (067) 245-11-26</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:bolsolpark1@gmail.com">bolsolpark1@gmail.com</a></dd></div>
+        </dl>
+      </article>
+      <!-- ===== БСП-2 ===== -->
+      <article class="park">
+        <div class="park-top">
+          <span class="tag">БСП-2</span>
+          <h3>Болохівський Solar Park 2</h3>
+          <div class="power">15 500 <small>кВт</small></div>
+        </div>
+        <dl>
+          <div><dt>Встановлена потужність (за інверторами)</dt><dd>15 500 кВт</dd></div>
+          <div><dt>Потужність за панелями</dt><dd>18 591,16 кВт·пік</dd></div>
+          <div class="full"><dt>Фактична адреса станції</dt><dd>Житомирська обл., Любарський р-н, територія Любарської селищної ради (за межами населених пунктів), комплекс будівель і споруд №13</dd></div>
+          <div class="full"><dt>Юридична адреса</dt><dd>ТОВ «Болохівський Солар Парк 2», 04112, м. Київ, вул. Дегтярівська, 48</dd></div>
+          <div><dt>Телефон</dt><dd><a href="tel:+380675754245">+38 (067) 575-42-45</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:bolsolpark2@gmail.com">bolsolpark2@gmail.com</a></dd></div>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="wrap">
+    <h2>Про проєкт</h2>
+    <p class="lead">Станції розташовані в Любарському районі Житомирської області та виробляють електроенергію з сонячного випромінювання.</p>
+    <div class="features">
+      <div class="feature"><div class="ic">☀️</div><h4>Відновлювана енергія</h4><p>Виробництво електроенергії без спалювання палива та без викидів CO₂ під час роботи.</p></div>
+      <div class="feature"><div class="ic">⚡</div><h4>28 000 кВт потужності</h4><p>БСП-1 — 12 500 кВт, БСП-2 — 15 500 кВт встановленої потужності за інверторами.</p></div>
+      <div class="feature"><div class="ic">📄</div><h4>Відкриті документи</h4><p>Дозвільна, технічна та інша документація публікується в розділі «Документи».</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="documents">
+  <div class="wrap">
+    <h2>Документи</h2>
+    <p class="lead">Документація станцій. Натисніть на документ, щоб відкрити або завантажити його.</p>
+    <div class="tabs" id="tabs"></div>
+    <input class="search" id="search" type="search" placeholder="Пошук документа…">
+    <div class="doclist" id="doclist"><div class="empty">Завантаження списку документів…</div></div>
+  </div>
+</section>
+
+<section id="contacts" class="about">
+  <div class="wrap">
+    <h2>Контакти</h2>
+    <p class="lead">З питань щодо роботи станцій звертайтеся за контактами нижче.</p>
+    <div class="contacts">
+      <div class="contact"><small>ТОВ «Болохівський Солар Парк 1»</small>
+        <b><a href="tel:+380672451126">+38 (067) 245-11-26</a></b><br>
+        <a href="mailto:bolsolpark1@gmail.com">bolsolpark1@gmail.com</a></div>
+      <div class="contact"><small>ТОВ «Болохівський Солар Парк 2»</small>
+        <b><a href="tel:+380675754245">+38 (067) 575-42-45</a></b><br>
+        <a href="mailto:bolsolpark2@gmail.com">bolsolpark2@gmail.com</a></div>
+      <div class="contact"><small>Юридична адреса (обидва ТОВ)</small><b>04112, м. Київ,<br>вул. Дегтярівська, 48</b></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Болохівський Solar Park 1 та Болохівський Solar Park 2</span>
+    <span>БСП-1 · 12 500 кВт &nbsp;|&nbsp; БСП-2 · 15 500 кВт</span>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   НАЛАШТУВАННЯ ДОКУМЕНТІВ
+   На GitHub Pages сайт сам визначає репозиторій і показує всі
+   файли з папок documents/bsp1, documents/bsp2, documents/general.
+   Якщо автовизначення не спрацює — вкажіть owner/repo вручну.
+   ============================================================ */
+const CONFIG = {
+  githubOwner: "",   // напр. "myname"   (порожньо = автоматично)
+  githubRepo:  "",   // напр. "bolokhiv-solar"
+  branch:      "main"
+};
+
+const SECTIONS = [
+  { id:"bsp1",    label:"БСП-1 (12 500 кВт)" },
+  { id:"bsp2",    label:"БСП-2 (15 500 кВт)" },
+  { id:"general", label:"Загальні" }
+];
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+function detectRepo(){
+  if (CONFIG.githubOwner && CONFIG.githubRepo) return {owner:CONFIG.githubOwner, repo:CONFIG.githubRepo};
+  const h = location.hostname;
+  if (!h.endsWith(".github.io")) return null;
+  const owner = h.replace(".github.io","");
+  const seg = location.pathname.split("/").filter(Boolean)[0];
+  const repo = (seg && !seg.includes(".")) ? seg : h;
+  return {owner, repo};
+}
+
+const hidden = n => n.startsWith(".") || n.startsWith("_");
+function extOf(n){ const m = n.match(/\.([a-z0-9]+)$/i); return m ? m[1].toLowerCase() : ""; }
+function prettyName(n){
+  return n.replace(/\.[^.]+$/,"").replace(/^\d{4}-\d{2}-\d{2}[ _-]*/,"").replace(/[_]+/g," ").trim() || n;
+}
+function dateOf(n){
+  const m = n.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? `${m[3]}.${m[2]}.${m[1]}` : "";
+}
+function sizeStr(b){
+  if (!b && b!==0) return "";
+  if (b < 1024) return b+" Б";
+  if (b < 1048576) return (b/1024).toFixed(0)+" КБ";
+  return (b/1048576).toFixed(1).replace(".",",")+" МБ";
+}
+
+async function loadManifest(){
+  try{
+    const r = await fetch("documents/documents.json", {cache:"no-store"});
+    if (r.ok) return await r.json();
+  }catch(e){}
+  return {};
+}
+
+async function loadFromGitHub(repo, section){
+  const url = `https://api.github.com/repos/${repo.owner}/${repo.repo}/contents/documents/${section}?ref=${CONFIG.branch}`;
+  const r = await fetch(url, {cache:"no-store"});
+  if (!r.ok) throw new Error("GitHub API " + r.status);
+  const items = await r.json();
+  return items.filter(i => i.type==="file" && !hidden(i.name)).map(i => ({file:i.name, size:i.size}));
+}
+
+let DATA = {}, current = "bsp1";
+
+async function init(){
+  const manifest = await loadManifest();
+  const repo = detectRepo();
+  for (const s of SECTIONS){
+    let list = null;
+    if (repo){
+      try { list = await loadFromGitHub(repo, s.id); } catch(e){ console.warn(e); }
+    }
+    if (!list) list = (manifest[s.id] || []).map(d => ({...d}));
+    const meta = {}; (manifest[s.id]||[]).forEach(d => meta[d.file] = d);
+    DATA[s.id] = list.map(d => {
+      const m = meta[d.file] || {};
+      return {
+        file: d.file,
+        url: d.url || `documents/${s.id}/${encodeURIComponent(d.file)}`,
+        title: m.title || d.title || prettyName(d.file),
+        date: m.date || d.date || dateOf(d.file),
+        size: d.size
+      };
+    }).sort((a,b) => b.file.localeCompare(a.file, "uk"));
+  }
+  renderTabs(); render();
+}
+
+function renderTabs(){
+  const t = document.getElementById("tabs");
+  t.innerHTML = "";
+  SECTIONS.forEach(s => {
+    const b = document.createElement("button");
+    b.className = "tab" + (s.id===current ? " active" : "");
+    b.innerHTML = `${s.label}<span class="cnt">${(DATA[s.id]||[]).length}</span>`;
+    b.onclick = () => { current = s.id; renderTabs(); render(); };
+    t.appendChild(b);
+  });
+}
+
+function render(){
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  const box = document.getElementById("doclist");
+  const list = (DATA[current]||[]).filter(d => !q || d.title.toLowerCase().includes(q) || d.file.toLowerCase().includes(q));
+  if (!list.length){
+    box.innerHTML = `<div class="empty">${q ? "Нічого не знайдено." : "Документи ще не додано."}</div>`;
+    return;
+  }
+  box.innerHTML = "";
+  list.forEach(d => {
+    const e = extOf(d.file);
+    const a = document.createElement("a");
+    a.className = "doc"; a.href = d.url; a.target = "_blank"; a.rel = "noopener";
+    const sub = [d.date, e.toUpperCase(), sizeStr(d.size)].filter(Boolean).join(" · ");
+    a.innerHTML = `<div class="ext ${e}"></div><div class="meta"><div class="name"></div><div class="sub"></div></div><div class="go">Відкрити →</div>`;
+    a.querySelector(".ext").textContent = e || "файл";
+    a.querySelector(".name").textContent = d.title;
+    a.querySelector(".sub").textContent = sub;
+    box.appendChild(a);
+  });
+}
+
+document.getElementById("search").addEventListener("input", render);
+init();
+</script>
+</body>
+</html>
